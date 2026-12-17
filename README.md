@@ -9,7 +9,7 @@ A Github action to sync a Git repository.
 ## Features
 
 * Syncs the current Git repository branch/tag
-* Supports both source and target authentication (`HTTPBasicAuth`)
+* Supports source [HTTP Basic authentication][] and target [HTTP Bearer token authentication][]
 * Supports deletion of branches/tags
 
 ## Supported Operating Systems
@@ -27,7 +27,6 @@ steps:
   uses: ecmwf-actions/sync-repository@v1
   with:
     target_repository: ecsdk/ecbuild
-    target_username: ${{ secrets.BITBUCKET_USERNAME }}
     target_token: ${{ secrets.BITBUCKET_PAT }}
 ```
 
@@ -41,7 +40,6 @@ steps:
     source_repository: ecmwf/ecbuild
     source_token: ${{ secrets.GH_PAT }}
     target_repository: ecsdk/ecbuild
-    target_username: ${{ secrets.BITBUCKET_USERNAME }}
     target_token: ${{ secrets.BITBUCKET_PAT }}
 ```
 
@@ -75,10 +73,6 @@ steps:
 ### `target_repository`
 
 **Required** The name of the target repository.
-
-### `target_username`
-
-**Required** The user login with write access to the target repository, must be URL-encoded.
 
 ### `target_token`
 
@@ -118,3 +112,6 @@ npm test
 This software is licensed under the terms of the Apache License Version 2.0 which can be obtained at http://www.apache.org/licenses/LICENSE-2.0.
 
 In applying this licence, ECMWF does not waive the privileges and immunities granted to it by virtue of its status as an intergovernmental organisation nor does it submit to any jurisdiction.
+
+[HTTP Basic authentication]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication#basic
+[HTTP Bearer token authentication]: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication#bearer
