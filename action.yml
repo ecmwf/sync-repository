@@ -45,6 +45,8 @@ runs:
         source_dir="${source_repository##*/}"
         git clone --branch $ref_name 'https://${{ inputs.source_username }}:${{ inputs.source_token }}@${{ inputs.source_host }}/${{ inputs.source_repository }}.git' $source_dir
         cd $source_dir
+        export GIT_CURL_VERBOSE=1
+        export GIT_TRACE_REDACT=0
         export GIT_CONFIG_COUNT=1
         export GIT_CONFIG_KEY_0=http.extraHeader
         export GIT_CONFIG_VALUE_0="Authorization: Bearer ${{ inputs.target_token }}"
